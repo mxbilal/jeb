@@ -1,0 +1,38 @@
+body { min-height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 8px; padding: 12px 24px; }
+.name { flex: 1; min-width: 0; }
+.name h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#status { padding-right: 8px; }
+.stitch { margin: 0 24px; }
+.note { padding: 12px 24px 0; color: var(--thread-ink); }
+
+main { flex: 1; display: flex; align-items: flex-start; gap: 24px; padding: 24px; }
+#stage { flex: 1; min-width: 0; display: flex; justify-content: center; }
+#picture { max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+#drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 640px;
+  min-height: 320px; border: 1.5px dashed var(--thread); border-radius: 12px; color: var(--soft); cursor: pointer;
+}
+#drop:hover, #drop.over { background: var(--raised); }
+#file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#drop:focus-within { outline: 2px solid var(--thread); outline-offset: 2px; }
+
+aside {
+  flex: none; width: 360px; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--raised);
+}
+.row { display: flex; align-items: center; gap: 8px; }
+.grow { flex: 1; }
+code { font: 400 12px/20px ui-monospace, Menlo, monospace; color: var(--soft); overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: 104px 1fr; gap: 8px 12px; }
+dt { color: var(--soft); }
+dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; box-shadow: 0 0 0 1px var(--line); }
+
+/* Nastaliq letters stack downwards, so Urdu needs a taller line than English. */
+#text {
+  width: 100%; height: 320px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--page); font: 400 14px/24px system-ui, sans-serif;
+}
+#text.urdu { font: 400 18px/40px "Noto Nastaliq Urdu", "DecoType Nastaleeq Urdu", system-ui, serif; }
+@media (max-width: 860px) { main { flex-direction: column; } aside { width: 100%; position: static; } header { flex-wrap: wrap; } }

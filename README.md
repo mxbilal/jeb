@@ -1,0 +1,52 @@
+# Jeb
+
+Jeb (جیب) means pocket. One Chrome extension with your own tools: ad blocker, screenshots, colour picker, text from pictures, screen recording, element details and a ruler. Nothing is uploaded and nothing is counted.
+
+## Put it in Chrome
+
+1. Open `chrome://extensions`
+2. Switch on **Developer mode** (top right) and leave it on
+3. Press **Load unpacked** and choose the `dist` folder inside this one
+4. Press the puzzle icon in Chrome's toolbar and pin Jeb
+
+After any change: run `npm run build`, then press the round arrow on Jeb's card at `chrome://extensions`.
+
+Shortcuts: Alt+Shift+J opens Jeb, S selects an area, F takes the full page, T reads text. Change them at `chrome://extensions/shortcuts`.
+
+## What Jeb may do, and why
+
+| Permission | Why |
+|---|---|
+| Block content on any page | Gives Chrome the block list. Chrome does the blocking; Jeb does not see your requests |
+| The open page, only when you click Jeb | Screenshots, selecting, measuring |
+| Storage | Remembers switches, colours and the last five pictures on this computer |
+| All sites, **only if you switch on "Hide empty ad boxes"** | Removes the empty space ads leave. Off at first, and you can take it back with the same switch |
+
+Jeb's pages carry a rule (`connect-src 'self'`) that makes Chrome itself refuse uploads.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Makes `dist` |
+| `npm run lists` | Downloads fresh ad lists. Do this about once a month, then build |
+| `npm test` | Logic tests |
+| `npm run test:browser` | Tries everything in a throwaway browser. Put `JEB_CHROME=1` in front to use real Chrome |
+| `node scripts/reading-report.ts` | Measures how well English and Urdu are read |
+
+## Where things are
+
+Each tool has its own folder in `src/tools`. To add one: make a folder, add a button in `src/popup/popup.html`, and if it works on the page add its name to `Tool` in `src/messages.ts` and one line in `runTool` in `src/background.ts`.
+
+The name is one line in `src/manifest.ts`.
+
+## Limits
+
+- **YouTube video ads** are not handled. They need special code that changes often.
+- Pop-up windows opened by ads are not closed.
+- **Urdu**: plain type (Naskh) reads about 97 to 100% of words in our samples. **Nastaliq gets about half the words wrong.**
+- Chrome's own pages and the Web Store allow only "Visible" and the colour picker.
+- Inside an embedded frame, "Element" picks the whole frame.
+- Full page stops after 40 screens.
+
+Licences of the lists and libraries are in `NOTICE.md`.

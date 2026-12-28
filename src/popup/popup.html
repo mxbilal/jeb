@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{NAME}}</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>{{NAME}}</h1>
+      <span class="soft num" id="status" role="status"></span>
+    </header>
+    <hr class="stitch" />
+
+    <section id="recording" class="row strip" hidden>
+      <span class="grow num" id="recording-time">Recording</span>
+      <button class="button" id="stop">{{icon:circle-stop}}Stop</button>
+    </section>
+
+    <section class="row site">
+      <div class="grow">
+        <h2 id="site">This page</h2>
+        <p class="soft num" id="blocked"></p>
+      </div>
+      <button class="button" id="reload" hidden>Reload</button>
+      <input type="checkbox" class="switch" role="switch" id="site-on" aria-label="Block ads on this site" />
+    </section>
+
+    <section>
+      <h2 class="soft">Picture</h2>
+      <div class="grid">
+        <button data-tool="visible">{{icon:app-window}}Visible</button>
+        <button data-tool="area">{{icon:square-dashed}}Area</button>
+        <button data-tool="element">{{icon:square-dashed-mouse-pointer}}Element</button>
+        <button data-tool="full">{{icon:scroll}}Full page</button>
+      </div>
+    </section>
+
+    <section class="list">
+      <button id="colour">{{icon:pipette}}<span class="grow">Pick a colour</span></button>
+      <div id="colours" class="swatches" aria-label="Recent colours, click to copy"></div>
+      <button data-tool="text">{{icon:scan-text}}<span class="grow">Copy text from the screen</span><kbd>⌥⇧T</kbd></button>
+      <button data-tool="details">{{icon:mouse-pointer-click}}<span class="grow">Copy element details</span></button>
+      <button data-tool="measure">{{icon:ruler}}<span class="grow">Measure</span></button>
+      <button id="record">{{icon:video}}<span class="grow">Record the screen</span></button>
+      <button id="picture-file">{{icon:image}}<span class="grow">Read a picture from a file</span></button>
+    </section>
+
+    <details>
+      <summary class="soft">Blocking on all sites</summary>
+      <label class="row"><span class="grow">Ads</span><input type="checkbox" class="switch" role="switch" id="ads" /></label>
+      <label class="row"><span class="grow">Trackers</span><input type="checkbox" class="switch" role="switch" id="trackers" /></label>
+      <label class="row">
+        <span class="grow">Hide empty ad boxes<br /><span class="soft">Chrome will ask for access to all sites</span></span>
+        <input type="checkbox" class="switch" role="switch" id="hide-boxes" />
+      </label>
+    </details>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

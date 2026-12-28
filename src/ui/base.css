@@ -1,0 +1,49 @@
+/* Jeb means pocket. Neutral cloth, one amber thread, and a stitched line where a pocket would be sewn on. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f3f2ef, #161718);
+  --raised: light-dark(#ffffff, #1f2122);
+  --press: light-dark(#e9e7e2, #2a2c2e);
+  --line: light-dark(rgb(28 27 24 / 0.1), rgb(240 238 232 / 0.1));
+  --text: light-dark(#1c1b18, #f0eee8);
+  --soft: light-dark(#5c5a53, #aeaba3);
+  --thread: light-dark(#c47a14, #e9a23b);
+  --thread-ink: light-dark(#8a5206, #efb155);
+  --on-thread: #1c1508;
+  --bad: light-dark(#a63a28, #f0907c);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--text); font: 400 13px/20px system-ui, sans-serif; }
+h1, h2 { font-size: 13px; line-height: 20px; font-weight: 500; }
+button, select, input, textarea { font: inherit; color: inherit; }
+svg { width: 18px; height: 18px; stroke-width: 1.5; flex: none; }
+[hidden] { display: none !important; }
+.soft { color: var(--soft); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* The signature: a line of stitches. */
+.stitch { height: 0; border: 0; border-top: 1.5px dashed var(--thread); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--raised); cursor: pointer; white-space: nowrap;
+  transition: background-color 120ms var(--ease);
+}
+.button:hover { background: var(--press); }
+.button.main { background: var(--thread); border-color: transparent; color: var(--on-thread); font-weight: 500; }
+.button.main:hover { background: color-mix(in srgb, var(--thread) 88%, var(--text)); }
+.button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 2px solid var(--thread); outline-offset: 2px; }
+
+.switch {
+  appearance: none; position: relative; flex: none; width: 36px; height: 20px; border-radius: 10px; cursor: pointer;
+  background: color-mix(in srgb, var(--text) 24%, transparent); transition: background-color 120ms var(--ease);
+}
+.switch::before {
+  content: ""; position: absolute; inset: 2px auto 2px 2px; width: 16px; border-radius: 8px; background: #fff;
+  transition: transform 120ms var(--ease);
+}
+.switch:checked { background: var(--thread); }
+.switch:checked::before { transform: translateX(16px); }
+.switch:disabled { opacity: 0.45; cursor: default; }

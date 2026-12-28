@@ -1,0 +1,29 @@
+body { width: 336px; padding: 12px 16px; }
+header { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; }
+section { margin-top: 12px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.grow { flex: 1; min-width: 0; text-align: start; }
+.site h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 24px; }
+.strip { padding: 8px 8px 8px 12px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.grid button, .list button {
+  border: 0; background: none; cursor: pointer; border-radius: 8px; transition: background-color 120ms var(--ease);
+}
+.grid button {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0 8px;
+  background: var(--raised); border: 1px solid var(--line); font-size: 12px; line-height: 16px;
+}
+.list button { display: flex; align-items: center; gap: 12px; width: calc(100% + 16px); height: 32px; margin: 0 -8px; padding: 0 8px; }
+.grid button:hover, .list button:hover { background: var(--press); }
+.grid svg, .list svg { color: var(--soft); }
+button:disabled { opacity: 0.45; cursor: default; }
+kbd { font: 400 12px/16px system-ui, sans-serif; color: var(--soft); }
+
+.swatches { display: flex; gap: 8px; padding: 4px 0 8px 30px; }
+.swatches:empty { display: none; }
+.list .swatches button { width: 24px; height: 24px; margin: 0; padding: 0; border-radius: 6px; border: 1px solid var(--line); background: var(--c); }
+
+details { margin-top: 8px; }
+summary { cursor: pointer; line-height: 32px; border-radius: 8px; }
+details .row { padding: 2px 0; min-height: 32px; }

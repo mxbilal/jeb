@@ -1,0 +1,18 @@
+body { padding: 12px 16px 16px; }
+header { display: flex; justify-content: space-between; padding-bottom: 8px; }
+section { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.grow { flex: 1; }
+fieldset { border: 0; padding: 0; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.choices label {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0 8px; cursor: pointer;
+  background: var(--raised); border: 1px solid var(--line); border-radius: 8px;
+}
+.choices label:has(:checked) { border-color: var(--thread); }
+.choices label:has(:focus-visible) { outline: 2px solid var(--thread); outline-offset: 2px; }
+.choices input { position: absolute; opacity: 0; }
+.choices svg { color: var(--soft); }
+video { width: 100%; max-height: 280px; background: #000; border-radius: 8px; }
+#status { margin-top: 12px; }
+#status.bad { color: var(--bad); }

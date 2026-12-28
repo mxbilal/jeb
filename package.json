@@ -1,0 +1,31 @@
+{
+  "name": "jeb",
+  "version": "0.1.0",
+  "description": "One browser extension for ads, screenshots, colours, text from pictures and recording",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "lists": "node scripts/lists.ts --download",
+    "icons": "node scripts/icons.ts",
+    "types": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.ts",
+    "test:browser": "node scripts/build.ts --test && node --test --test-concurrency=2 --test-timeout=60000 tests/browser/*.test.ts",
+    "check": "npm run types && npm test && npm run build"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/urd": "^1.0.0",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.96.0",
+    "mediabunny": "^1.66.8",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "tesseract.js": "^7.0.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

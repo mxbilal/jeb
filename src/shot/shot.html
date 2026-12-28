@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{NAME}} picture</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="shot.css" />
+  </head>
+  <body>
+    <header>
+      <div class="name">
+        <h1 id="title">Read a picture</h1>
+        <p class="soft num" id="meta">Nothing leaves this computer</p>
+      </div>
+      <span class="soft" id="status" role="status"></span>
+      <button class="button" id="read" hidden>{{icon:scan-text}}Read text</button>
+      <button class="button" id="save" hidden>{{icon:download}}Save PNG</button>
+      <button class="button main" id="copy" hidden>{{icon:copy}}Copy picture</button>
+    </header>
+    <hr class="stitch" />
+    <p id="note" class="note" hidden></p>
+
+    <main>
+      <div id="stage">
+        <img id="picture" alt="The captured picture" hidden />
+        <label id="drop" hidden>
+          {{icon:image}}
+          <span>Paste, drop or choose a picture</span>
+          <input type="file" accept="image/*" id="file" />
+        </label>
+      </div>
+
+      <aside id="details" hidden>
+        <h2>Element details</h2>
+        <code id="selector"></code>
+        <dl id="rows"></dl>
+        <button class="button main" id="copy-details">{{icon:copy}}Copy details</button>
+      </aside>
+
+      <aside id="reader" hidden>
+        <div class="row">
+          <h2 class="grow">Text</h2>
+          <select id="language" class="button" aria-label="Language in the picture">
+            <option value="eng">English</option>
+            <option value="urd">Urdu</option>
+            <option value="eng+urd">English and Urdu</option>
+          </select>
+        </div>
+        <textarea id="text" dir="auto" spellcheck="false" aria-label="Text from the picture"></textarea>
+        <p class="soft" id="sure"></p>
+        <button class="button main" id="copy-text">{{icon:copy}}Copy text</button>
+      </aside>
+    </main>
+    <script type="module" src="shot.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{NAME}} recorder</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="recorder.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Record the screen</h1>
+      <span class="soft num" id="time"></span>
+    </header>
+    <hr class="stitch" />
+
+    <section id="setup">
+      <fieldset>
+        <legend class="soft">What to record</legend>
+        <div class="choices">
+          <label><input type="radio" name="source" value="browser" checked />{{icon:app-window}}Tab</label>
+          <label><input type="radio" name="source" value="window" />{{icon:app-window-mac}}Window</label>
+          <label><input type="radio" name="source" value="monitor" />{{icon:monitor}}Screen</label>
+        </div>
+      </fieldset>
+      <label class="row"><span class="grow">Sound of the tab or computer</span><input type="checkbox" class="switch" role="switch" id="sound" checked /></label>
+      <label class="row"><span class="grow">Microphone</span><input type="checkbox" class="switch" role="switch" id="mic" /></label>
+      <button class="button main" id="start">{{icon:video}}Choose and start</button>
+    </section>
+
+    <section id="running" hidden>
+      <p id="what"></p>
+      <button class="button main" id="stop">{{icon:circle-stop}}Stop</button>
+      <p class="soft">Keep this window. You can minimise it, and stop from the toolbar too</p>
+    </section>
+
+    <section id="done" hidden>
+      <video id="video" controls></video>
+      <p class="soft num" id="size"></p>
+      <div class="row">
+        <button class="button main grow" id="save">{{icon:download}}Save video</button>
+        <button class="button" id="again">Record again</button>
+      </div>
+    </section>
+    <p id="status" role="status"></p>
+    <script type="module" src="recorder.js"></script>
+  </body>
+</html>
