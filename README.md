@@ -2,12 +2,19 @@
 
 Jeb (جیب) means pocket. One Chrome extension with your own tools: ad blocker, screenshots, colour picker, text from pictures, screen recording, element details and a CSS ruler. Nothing is uploaded and nothing is counted.
 
-## Put it in Chrome
+## Download
 
-1. Open `chrome://extensions`
-2. Switch on **Developer mode** (top right) and leave it on
-3. Press **Load unpacked** and choose the `dist` folder inside this one
-4. Press the puzzle icon in Chrome's toolbar and pin Jeb
+1. Download **[Jeb-Chrome.zip](https://github.com/mxbilal/jeb/releases/latest/download/Jeb-Chrome.zip)** and unzip it. You get a folder called `Jeb`. Keep it somewhere it can stay, because Chrome loads Jeb from there.
+2. Open `chrome://extensions`
+3. Switch on **Developer mode** (top right) and leave it on
+4. Press **Load unpacked** and choose the `Jeb` folder
+5. Press the puzzle icon in Chrome's toolbar and pin Jeb
+
+The steps are the same on Windows and Mac. To update, replace the files in the folder with the new ones, then press the round arrow on Jeb's card.
+
+## Build it yourself
+
+Run `npm install` and `npm run build`, then load the `dist` folder in the same way.
 
 After any change: run `npm run build`, then press the round arrow on Jeb's card at `chrome://extensions`.
 
