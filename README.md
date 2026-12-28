@@ -1,6 +1,6 @@
 # Jeb
 
-Jeb (جیب) means pocket. One Chrome extension with your own tools: ad blocker, screenshots, colour picker, text from pictures, screen recording, element details and a ruler. Nothing is uploaded and nothing is counted.
+Jeb (جیب) means pocket. One Chrome extension with your own tools: ad blocker, screenshots, colour picker, text from pictures, screen recording, element details and a CSS ruler. Nothing is uploaded and nothing is counted.
 
 ## Put it in Chrome
 
@@ -11,14 +11,26 @@ Jeb (جیب) means pocket. One Chrome extension with your own tools: ad blocker,
 
 After any change: run `npm run build`, then press the round arrow on Jeb's card at `chrome://extensions`.
 
-Shortcuts: Alt+Shift+J opens Jeb, S selects an area, F takes the full page, T reads text. Change them at `chrome://extensions/shortcuts`.
+Shortcuts: Alt+Shift+J opens Jeb, S selects an area, F takes the full page, T reads text. Change them at `chrome://extensions/shortcuts`. The CSS ruler has no key at first (Chrome allows four); give it one on that page. If another extension already uses a key, Chrome leaves Jeb's empty, so check that page once.
+
+## CSS ruler
+
+For checking a page against a design. Press **CSS ruler** in Jeb; press it again or Esc to close.
+
+- **Hover** an element: its size, padding (green) and margin (amber), each side with its number
+- **Click** to select it, then **hover another**: the distances between the two, in red
+- **Arrow up** selects the parent, **arrow down** goes back
+- **Drag** on the page to measure any area
+- With an element selected: **Copy CSS**, **Copy details** (for an issue or a chat), **Picture** (just that element)
+
+While the ruler is on, clicks do not reach the page, so links and buttons do nothing.
 
 ## What Jeb may do, and why
 
 | Permission | Why |
 |---|---|
 | Block content on any page | Gives Chrome the block list. Chrome does the blocking; Jeb does not see your requests |
-| The open page, only when you click Jeb | Screenshots, selecting, measuring |
+| The open page, only when you click Jeb | Screenshots, selecting, the ruler |
 | Storage | Remembers switches, colours and the last five pictures on this computer |
 | All sites, **only if you switch on "Hide empty ad boxes"** | Removes the empty space ads leave. Off at first, and you can take it back with the same switch |
 
@@ -31,7 +43,7 @@ Jeb's pages carry a rule (`connect-src 'self'`) that makes Chrome itself refuse 
 | `npm run build` | Makes `dist` |
 | `npm run lists` | Downloads fresh ad lists. Do this about once a month, then build |
 | `npm test` | Logic tests |
-| `npm run test:browser` | Tries everything in a throwaway browser. Put `JEB_CHROME=1` in front to use real Chrome |
+| `npm run test:browser` | Tries everything in a throwaway browser. Put `JEB_CHROME=1` in front to use real Chrome. It builds into `.test-build`, so the `dist` your Chrome has loaded is not touched |
 | `node scripts/reading-report.ts` | Measures how well English and Urdu are read |
 
 ## Where things are

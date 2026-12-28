@@ -3,9 +3,12 @@ import { build } from "esbuild";
 import { manifest, NAME } from "../src/manifest.ts";
 import { buildLists } from "./lists.ts";
 
-/** Makes the folder you load in Chrome: dist/. With --test it makes dist-test/, which starts with access to all sites. */
+/**
+ * Makes the folder you load in Chrome: dist/. With --test it makes dist-test/, which starts with access to all sites.
+ * JEB_ROOT puts both somewhere else, so tests never touch the dist/ that your own Chrome has loaded.
+ */
 const forTests = process.argv.includes("--test");
-const out = forTests ? "dist-test" : "dist";
+const out = `${process.env.JEB_ROOT ?? "."}/${forTests ? "dist-test" : "dist"}`;
 rmSync(out, { recursive: true, force: true });
 for (const dir of ["icons", "ocr"]) mkdirSync(`${out}/${dir}`, { recursive: true });
 
@@ -71,3 +74,4 @@ if (forTests) {
 writeFileSync(`${out}/manifest.json`, JSON.stringify(file, null, 2));
 console.log(buildLists(out));
 console.log(`Ready in ${out}/`);
+if (out === "./dist") console.log("Now press the round arrow on Jeb's card at chrome://extensions");

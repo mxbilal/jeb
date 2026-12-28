@@ -1,6 +1,6 @@
 {
   "name": "jeb",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "One browser extension for ads, screenshots, colours, text from pictures and recording",
   "scripts": {
     "build": "node scripts/build.ts",
@@ -8,7 +8,7 @@
     "icons": "node scripts/icons.ts",
     "types": "tsc --noEmit",
     "test": "node --test tests/unit/*.test.ts",
-    "test:browser": "node scripts/build.ts --test && node --test --test-concurrency=2 --test-timeout=60000 tests/browser/*.test.ts",
+    "test:browser": "JEB_ROOT=.test-build node scripts/build.ts && JEB_ROOT=.test-build node scripts/build.ts --test && JEB_ROOT=.test-build node --test --test-concurrency=2 --test-timeout=60000 tests/browser/*.test.ts",
     "check": "npm run types && npm test && npm run build"
   },
   "license": "UNLICENSED",

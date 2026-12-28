@@ -32,7 +32,7 @@ export async function startJeb({ dir = "dist", scale = 1, args = [] as string[] 
   const profile = mkdtempSync(`${tmpdir()}/jeb-test-`);
   // Chrome writes its own files into the folder it loads, so browsers must not share one.
   const path = `${profile}-extension`;
-  cpSync(dir, path, { recursive: true, filter: (from) => !from.includes("_metadata") });
+  cpSync(`${process.env.JEB_ROOT ?? "."}/${dir}`, path, { recursive: true, filter: (from) => !from.includes("_metadata") });
   const context: BrowserContext = await chromium.launchPersistentContext(profile, {
     channel: realChrome ? "chrome" : "chromium",
     headless: true,

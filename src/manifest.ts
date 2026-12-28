@@ -32,6 +32,8 @@ export function manifest(version: string) {
       "shot-area": { suggested_key: { default: "Alt+Shift+S" }, description: "Picture of a selected area" },
       "shot-full": { suggested_key: { default: "Alt+Shift+F" }, description: "Picture of the full page" },
       "read-text": { suggested_key: { default: "Alt+Shift+T" }, description: "Copy text from a selected area" },
+      // Chrome allows four suggested keys. Give this one a key at chrome://extensions/shortcuts.
+      ruler: { description: "CSS ruler on or off" },
     },
     // connect-src 'self' makes Chrome itself refuse any upload from Jeb's own pages.
     content_security_policy: {

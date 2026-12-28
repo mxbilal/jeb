@@ -1,5 +1,6 @@
 import type { Request } from "../../messages.ts";
 import { measure } from "../inspect/measure.ts";
+import { toggleRuler } from "../ruler/ruler.ts";
 import { type PickMode, pick } from "./picker.ts";
 import { prepare, restore, scrollToTile } from "./page.ts";
 
@@ -22,6 +23,12 @@ async function choose(mode: PickMode, use: "picture" | "text" | "details") {
 
 const jeb = {
   choose: (mode: PickMode, use: "picture" | "text" | "details") => void choose(mode, use),
+  ruler: () =>
+    toggleRuler((picked) => {
+      element = picked;
+      const page = { title: document.title, url: location.href };
+      void chrome.runtime.sendMessage({ type: "element-picked", page, info: measure(picked) } satisfies Request);
+    }),
   prepare: (what: "page" | "element") => prepare(what === "element" ? element : null),
   scrollToTile,
   restore,

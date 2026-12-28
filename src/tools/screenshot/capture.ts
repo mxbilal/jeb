@@ -47,6 +47,11 @@ export async function choose(tab: Tab, ...args: Parameters<Injected["choose"]>) 
   await inPage(tab, "choose", ...args);
 }
 
+export async function ruler(tab: Tab) {
+  await inject(tab);
+  await inPage(tab, "ruler");
+}
+
 async function finish(canvas: OffscreenCanvas, extra: Omit<Parameters<typeof saveShot>[0], "picture" | "width" | "height">) {
   const picture = await canvas.convertToBlob({ type: "image/png" });
   return saveShot({ ...extra, picture, width: canvas.width, height: canvas.height });

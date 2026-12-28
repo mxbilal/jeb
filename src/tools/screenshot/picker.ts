@@ -2,7 +2,7 @@ import type { Box } from "./plan.ts";
 
 /** Runs inside the web page. Draws the box you drag, or the outline of the element under the mouse. */
 
-export type PickMode = "area" | "element" | "measure";
+export type PickMode = "area" | "element";
 export type Picked = { box: Box } | { element: Element } | null;
 
 const CSS_TEXT = `
@@ -19,12 +19,11 @@ const CSS_TEXT = `
 const HINTS: Record<PickMode, string> = {
   area: "Drag to select an area. Esc to cancel",
   element: "Click an element. Arrow up picks its parent. Esc to cancel",
-  measure: "Drag to measure. Esc to close",
 };
 
 let cancelOpen: (() => void) | null = null;
 
-function elementAt(x: number, y: number, host: Element): Element | null {
+export function elementAt(x: number, y: number, host: Element): Element | null {
   let found = document.elementsFromPoint(x, y).find((el) => el !== host) ?? null;
   while (found?.shadowRoot) {
     const inner: Element | undefined = found.shadowRoot.elementsFromPoint(x, y).find((el) => found!.shadowRoot!.contains(el));
@@ -131,7 +130,7 @@ export function pick(mode: PickMode): Promise<Picked> {
       }
       const b = dragged(e);
       start = null;
-      if (mode === "area" && b.w >= 4 && b.h >= 4) finish({ box: b });
+      if (b.w >= 4 && b.h >= 4) finish({ box: b });
     });
     for (const type of ["mousedown", "mouseup", "click", "contextmenu", "dblclick"] as const) on(type, () => {});
     window.addEventListener(

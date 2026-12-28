@@ -1,7 +1,7 @@
 import type { Reply, Request, Tool } from "./messages.ts";
 import { applyAdSettings, hideOn } from "./tools/adblock/background.ts";
 import { showRecordingIcon } from "./tools/record/state.ts";
-import { choose, shootArea, shootLong, shootVisible } from "./tools/screenshot/capture.ts";
+import { choose, ruler, shootArea, shootLong, shootVisible } from "./tools/screenshot/capture.ts";
 import { forgetShots } from "./tools/screenshot/store.ts";
 
 type Tab = chrome.tabs.Tab;
@@ -26,7 +26,7 @@ async function runTool(tool: Tool, tab: Tab) {
   else if (tool === "text") await choose(tab, "area", "text");
   else if (tool === "element") await choose(tab, "element", "picture");
   else if (tool === "details") await choose(tab, "element", "details");
-  else await choose(tab, "measure", "picture");
+  else await ruler(tab);
 }
 
 async function handle(message: Request, sender: chrome.runtime.MessageSender) {
@@ -53,7 +53,7 @@ chrome.runtime.onMessage.addListener((message: Request, sender, reply: (r: Reply
   return true; // The reply comes later.
 });
 
-const COMMANDS: Record<string, Tool> = { "shot-area": "area", "shot-full": "full", "read-text": "text" };
+const COMMANDS: Record<string, Tool> = { "shot-area": "area", "shot-full": "full", "read-text": "text", ruler: "measure" };
 chrome.commands.onCommand.addListener((command, tab) => {
   if (tab?.id !== undefined && COMMANDS[command]) runTool(COMMANDS[command], tab).catch(openError);
 });
